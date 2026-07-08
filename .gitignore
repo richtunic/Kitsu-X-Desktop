@@ -18,3 +18,5 @@ local.properties
 # Local release builds and keys
 releases/
 *.keystore
+repomix-output.xml
+hs_err_pid*.log

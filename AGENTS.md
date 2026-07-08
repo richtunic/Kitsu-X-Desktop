@@ -18,6 +18,7 @@ Reglas:
 - No implementar tareas grandes sin fases.
 - No avanzar sin validar.
 - Documentar cambios relevantes.
+- UI: cualquier botón, badge, chip o componente con texto dentro de un área fija debe tener dimensiones, padding, alineación vertical/horizontal, `maxLines` y overflow definidos para que el texto quede centrado y profesional en todos los tamaños.
 
 Usar la skill:
 

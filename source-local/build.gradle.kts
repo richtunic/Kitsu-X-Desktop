@@ -7,6 +7,7 @@ plugins {
 
 kotlin {
     androidTarget()
+    jvm()
     sourceSets {
         val commonMain by getting {
             dependencies {
@@ -14,19 +15,24 @@ kotlin {
                 api(projects.i18n)
                 api(projects.i18nAniyomi)
 
+                implementation(projects.core.common)
+                implementation(projects.core.archive)
+                implementation(projects.domain)
+                implementation(projects.coreMetadata)
+
+                implementation(project.dependencies.platform(kotlinx.coroutines.bom))
+                implementation(kotlinx.bundles.serialization)
+
                 implementation(libs.unifile)
             }
         }
         val androidMain by getting {
             dependencies {
-                implementation(projects.core.archive)
-                implementation(projects.core.common)
-                implementation(projects.coreMetadata)
-
-                // Move ChapterRecognition to separate module?
-                implementation(projects.domain)
-
-                implementation(kotlinx.bundles.serialization)
+            }
+        }
+        val jvmMain by getting {
+            dependencies {
+                implementation(projects.desktopStubs)
             }
         }
     }

@@ -1,137 +1,106 @@
-<div align="center">
+# Kitsu X Desktop
 
-<a href="https://github.com/richtunic/Kitsu-X">
-    <img src="./.github/assets/logo.png" alt="Kitsu X Logo" title="Kitsu X Logo" width="180"/>
-</a>
+Kitsu X Desktop is the desktop companion to [Kitsu X for Android](https://github.com/richtunic/Kitsu-X). It is a Kotlin/Compose Desktop app for watching anime and reading manga with extension-based sources, local library management, updates, downloads, history, categories, tracking, and a desktop-first player/reader experience.
 
-# Kitsu X
+> Status: alpha. The app is usable for development and testing, but packaging and cross-platform release automation are still being finalized.
 
-### Reproductor de anime y lector de manga optimizado para Android, basado en Mihon/Aniyomi.
-*Descubre, reproduce y lee tu contenido favorito en una app fluida, automatizada y libre de bloqueos.*
+## Why a Separate Repository?
 
-[![Discord](https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=FFFFFF)](https://discord.gg/uHY7TpZdZ)
-[![GitHub Downloads](https://img.shields.io/badge/Downloads-Releases-2ea44f?logo=github&logoColor=FFFFFF)](https://github.com/richtunic/Kitsu-X/releases)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg?labelColor=24292e&color=0366d6)](./LICENSE)
+The Android app and the Desktop app share the Kitsu X product identity, but the Desktop build has different runtime requirements, packaging, source compatibility layers, filesystem paths, video engine handling, and release flow. Keeping Desktop in this repository makes releases, issues, CI, and platform-specific work easier to manage.
 
----
+Android repository: <https://github.com/richtunic/Kitsu-X>
 
-[**🇪🇸 Español**](#-kitsu-x---español) | [**🇺🇸 English**](#-kitsu-x---english)
+## Features
 
----
+- Anime and manga library with progress, pending items, completed filters, and category support.
+- Extension repository support with automatic anime/manga repo categorization.
+- Desktop-compatible extension loading with JVM stubs for selected Android APIs.
+- Anime player with resume, keyboard shortcuts, server selection, fullscreen controls, and configurable skip seconds.
+- Manga reader with local/offline page support.
+- Library updater that reports successful updates, failed sources, skipped finished titles, and new content only.
+- Onboarding flow for first launch: content mode, hero banner, recommendations, and optional repository setup.
+- Jikan integration for seasonal anime and optional automatic category assignment.
+- Backup and restore for local desktop data.
+- Tracking account setup foundation for MAL, AniList, Kitsu, MangaUpdates, Shikimori, Simkl, and Bangumi.
 
-</div>
+## Requirements
 
-<a name="kitsu-x-español"></a>
-## 🇪🇸 Kitsu X - Español
+- macOS, Windows, or Linux desktop environment.
+- JDK 17.
+- Internet access for extension repositories, Jikan metadata, and source content.
+- For video playback, packaged builds should include LibVLC for the target platform. Development builds can use a local VLC installation as a fallback where supported.
 
-Kitsu X es un fork moderno y optimizado de Aniyomi/Mihon para dispositivos Android. Aunque mantiene soporte completo para la lectura de manga, su diseño y optimizaciones están enfocados en brindar la mejor experiencia posible para la reproducción de anime, automatizando tareas cotidianas y resolviendo problemas históricos de la plataforma (como las verificaciones de Cloudflare y la descarga de extensiones).
+## Development
 
----
+Clone the repository:
 
-<!-- START_DOWNLOADS_ES -->
-### 📥 Descargas (Última versión: `v1.0.4`)
+```bash
+git clone https://github.com/richtunic/Kitsu-X-Desktop.git
+cd Kitsu-X-Desktop
+```
 
-Para instalar Kitsu X, tu dispositivo debe contar con **Android 8.0 o superior**.
+Run the desktop app:
 
-* **APK Universal**: [Descargar app-universal-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-universal-release.apk)
-* **APK arm64-v8a**: [Descargar app-arm64-v8a-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-arm64-v8a-release.apk)
-* **APK armeabi-v7a**: [Descargar app-armeabi-v7a-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-armeabi-v7a-release.apk)
-* **APK x86**: [Descargar app-x86-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-x86-release.apk)
-* **APK x86_64**: [Descargar app-x86_64-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-x86_64-release.apk)
+```bash
+./gradlew :desktop-app:jvmRun
+```
 
-*Para ver versiones anteriores o el historial completo de cambios, visita la sección de [Releases](https://github.com/richtunic/Kitsu-X/releases).*
-<!-- END_DOWNLOADS_ES -->
+Compile the Desktop target:
 
----
+```bash
+./gradlew :desktop-app:compileKotlinJvm
+```
 
-### ✨ Características Exclusivas de Kitsu X
+Useful local data paths:
 
-* 🤖 **Autocategorización Inteligente (Jikan API)**: 
-  Organiza automáticamente tu biblioteca. Al agregar una obra o entrar a sus detalles, la app consulta la API de Jikan para clasificarla automáticamente por géneros en categorías personalizadas.
-* 🥚 **Easter Eggs Divertidos**:
-  ¿Buscas reírte un poco? Prueba buscando obras como "Rent a Girlfriend", "100 novias" o "quintillizas" en el buscador de la aplicación y recibe cómicos comentarios del equipo sobre tu amor propio y salud mental.
+- App data: `~/.local/share/kitsu-x`
+- Databases: `~/.local/share/kitsu-x/db`
+- Extensions: `~/.local/share/kitsu-x/extensions`
+- Downloads: `~/.local/share/kitsu-x/storage/downloads`
 
----
+## Extension Repositories
 
-### ⚙️ Características Generales
+Kitsu X Desktop does not ship with extension repositories enabled by default. Add repositories from **Explore > Repos** or during onboarding.
 
-* **Reproductor Avanzado**: Basado en `mpv-android`, con soporte para múltiples formatos de video, subtítulos avanzados (ASS/SSA), gestos de pantalla y ajustes de velocidad de reproducción.
-* **Lector de Manga Personalizable**: Lector configurable con dirección de lectura configurable, filtros de color, modos de escala y visualización de doble página.
-* **Sincronización con Trackers**: Vincula tus cuentas de [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.app/), [Shikimori](https://shikimori.one/) y [Bangumi](https://bgm.tv/) para actualizar tu progreso automáticamente.
-* **Copias de Seguridad**: Crea y restaura respaldos locales de tu base de datos para no perder tu biblioteca ni historial al cambiar de dispositivo.
+When adding a repository, Desktop reads `index.min.json` and automatically detects whether the repository contains anime or manga extensions.
 
----
+## Current Limitations
 
-### ☕ Apoya al Proyecto
+- Third-party sources can break when websites change domains, HTML, Cloudflare behavior, or API responses.
+- WebView-dependent extensions may still need desktop-specific handling beyond the current JVM stubs.
+- Native packaging is not final. Release builds should bundle LibVLC per platform before being distributed.
+- Advanced source filters are still pending because each extension defines its own filter controls.
 
-Kitsu X se mantiene gracias al trabajo voluntario y las donaciones de la comunidad. Si valoras nuestro trabajo y quieres apoyar el desarrollo:
+## Project Layout
 
-<div align="center">
+- `desktop-app/` - Compose Desktop app, screens, desktop services, player, reader, updater, and extension UI.
+- `desktop-stubs/` - Minimal JVM stubs for Android classes referenced by extensions.
+- `core/`, `data/`, `domain/`, `source-api/`, `source-local/` - Shared Aniyomi/Mihon-derived modules adapted for desktop.
+- `docs/` - StaffOS notes, handoff, decisions, and development context.
 
-<a href="https://ko-fi.com/relampagonegr0" target="_blank"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" height="36" alt="Apoyar en Ko-fi" style="height: 36px;" /></a>
+## Releases
 
-</div>
+Desktop releases should live in this repository, separate from Android APK releases. Recommended artifacts:
 
----
+- macOS: `.dmg` or `.pkg`
+- Windows: `.exe` or `.msi`
+- Linux: `.AppImage`, `.deb`, or `.rpm`
 
-<br/>
+Until packaging is finalized, use `./gradlew :desktop-app:jvmRun` for testing.
 
-<a name="kitsu-x-english"></a>
-## 🇺🇸 Kitsu X - English
+## Español
 
-Kitsu X is a modern, optimized fork of Aniyomi/Mihon for Android devices. While it retains full support for manga reading, its design and enhancements are primarily focused on providing the best possible experience for anime playback, automating common tasks, and resolving long-standing platform issues (such as Cloudflare challenges and extension install hanging).
+Kitsu X Desktop es la version de escritorio de [Kitsu X para Android](https://github.com/richtunic/Kitsu-X). Usa Kotlin y Compose Desktop para ofrecer biblioteca de anime/manga, extensiones, actualizaciones, descargas, historial, categorias, seguimiento, lector y reproductor adaptados a escritorio.
 
----
+Este repo esta separado del Android porque Desktop tiene runtime, empaquetado, rutas locales, compatibilidad de extensiones y flujo de releases distintos. Android sigue en `richtunic/Kitsu-X`; Desktop vive aqui.
 
-<!-- START_DOWNLOADS_EN -->
-### 📥 Download (Latest version: `v1.0.4`)
+Comandos principales:
 
-To run Kitsu X, your device must have **Android 8.0 or higher**.
+```bash
+./gradlew :desktop-app:jvmRun
+./gradlew :desktop-app:compileKotlinJvm
+```
 
-* **Universal APK**: [Download app-universal-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-universal-release.apk)
-* **arm64-v8a APK**: [Download app-arm64-v8a-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-arm64-v8a-release.apk)
-* **armeabi-v7a APK**: [Download app-armeabi-v7a-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-armeabi-v7a-release.apk)
-* **x86 APK**: [Download app-x86-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-x86-release.apk)
-* **x86_64 APK**: [Download app-x86_64-release.apk](https://github.com/richtunic/Kitsu-X/releases/download/v1.0.4/app-x86_64-release.apk)
+## License
 
-*To see older versions or the changelog, check the [Releases](https://github.com/richtunic/Kitsu-X/releases) page.*
-<!-- END_DOWNLOADS_EN -->
-
----
-
-### ✨ Kitsu X Exclusive Features
-
-* 🤖 **Smart Auto-Categorization (Jikan API)**:
-  Organize your library automatically. Upon adding an entry or opening its details, the app queries Jikan API to automatically sort it into categories based on its genres.
-* 🥚 **Funny Easter Eggs**:
-  Looking for a laugh? Try searching for series like "Rent a Girlfriend", "100 Girlfriends", or "Quintuplets" in the global search and prepare for some witty commentary about self-respect and sanity from the Kitsu X team.
-
----
-
-### ⚙️ General Features
-
-* **Advanced Video Player**: Built on `mpv-android`, featuring support for custom sub-tracks, styling (ASS/SSA), swipe gestures, and playback speed control.
-* **Customizable Manga Reader**: Configurable reader with custom directions, color filters, zoom modes, and dual-page display.
-* **Tracker Integration**: Connect and auto-sync progress with [MyAnimeList](https://myanimelist.net/), [AniList](https://anilist.co/), [Kitsu](https://kitsu.app/), [Shikimori](https://shikimori.one/), and [Bangumi](https://bgm.tv/).
-* **Backups**: Create local database backups to safely migrate your library and tracking history to new devices.
-
----
-
-### ☕ Support the Project
-
-Kitsu X is promoted through volunteer efforts and support from the community. If you enjoy the app and want to support its ongoing development:
-
-<div align="center">
-
-<a href="https://ko-fi.com/relampagonegr0" target="_blank"><img src="https://storage.ko-fi.com/cdn/kofi3.png?v=6" height="36" alt="Support on Ko-fi" style="height: 36px;" /></a>
-
-</div>
-
----
-
-## 🛠️ Contributing
-
-Contributions are welcome! If you want to contribute code or report bugs, feel free to open a Pull Request or a GitHub Issue.
-
-### License
-Licensed under the Apache License 2.0. See the [LICENSE](./LICENSE) file for details.
+Licensed under the Apache License 2.0. See [LICENSE](./LICENSE).
